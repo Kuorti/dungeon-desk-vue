@@ -1,0 +1,5 @@
+{
+  "*.{ts,js,mjs,vue}": ["oxlint --fix", "eslint --fix", "prettier --write"],
+  "*.{css,scss,sass,less,vue}": ["stylelint --fix --allow-empty-input", "prettier --write"],
+  "*.{json,md,html}": ["prettier --write"]
+}
