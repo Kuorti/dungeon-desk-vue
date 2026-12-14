@@ -1,9 +1,17 @@
 <script setup lang="ts"></script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <router-view class="page-container"></router-view>
 </template>
+
+<style scoped lang="scss">
+.page-container {
+  min-height: 100vh;
+  background-image:
+    linear-gradient(rgb(10 25 30 / 75%), rgb(10 25 30 / 75%)),
+    url("@src/shared/assets/background_abstract.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+</style>
