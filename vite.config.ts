@@ -1,15 +1,15 @@
-import { fileURLToPath, URL } from "node:url";
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import vueDevTools from "vite-plugin-vue-devtools";
-import tsconfigPaths from "vite-tsconfig-paths";
 import svgr from "vite-plugin-svgr";
+import path from "path";
 
 export default defineConfig({
-  plugins: [vue(), vueDevTools(), tsconfigPaths(), svgr()],
+  plugins: [vue(), !process.env.VITEST && vueDevTools(), svgr()],
   resolve: {
     alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
+      "@src": path.resolve(import.meta.dirname, "src"),
+      "@styles": path.resolve(import.meta.dirname, "./src/app/styles"),
     },
   },
 });
