@@ -1,20 +1,23 @@
 <script setup lang="ts">
-import UiButton from "@src/shared/ui/button/UiButton.vue";
+import UiButton from "@src/shared/ui/button";
 import { computed, ref } from "vue";
 import { generateCombatLoot } from "@src/features/combat/model/loot-generator.ts";
-import { useCombatStore } from "@src/features/combat/store/combat.store.ts";
+import { HitPointsChanger, LootModal, useCombatStore } from "@src/features/combat";
 import type { LootResult } from "@src/features/combat/types/loot-result.ts";
 import { getSortedCombatants } from "@src/features/combat/model/combat-helpers.ts";
 import CombatantRow from "@src/entities/combatant/ui/combatant-row/CombatantRow.vue";
+import AddCombatantModal from "@src/features/add-combatant/ui/add-combatant-modal/AddCombatantModal.vue";
+import CombatantConditionsGrid from "@src/features/combat/ui/combatant-conditions-grid/CombatantConditionsGrid.vue";
 
-const isCombatantsModalOpen = ref(false);
-const isLootModalOpen = ref(false);
+const isCombatantsModalOpened = ref(false);
+const isLootModalOpened = ref(false);
 const combatStore = useCombatStore();
 const generatedLoot = ref<LootResult | null>(null);
 const sortedCombatants = computed(() => getSortedCombatants(combatStore.combatants));
+const isCombatImpossibleToRun = computed(() => Object.keys(combatStore.combatants).length < 2);
 
 function handleOpenCombatantsModal() {
-  isCombatantsModalOpen.value = true;
+  isCombatantsModalOpened.value = true;
 }
 
 function handleSelectNextCombatant() {
@@ -23,16 +26,23 @@ function handleSelectNextCombatant() {
 
 function handleEndCombat() {
   generatedLoot.value = generateCombatLoot(combatStore.combatants);
-  isLootModalOpen.value = true;
+  isLootModalOpened.value = true;
   combatStore.endCombat();
+}
+
+function handleDeleteCombatant(combatantId: string) {
+  combatStore.deleteCombatant(combatantId);
 }
 </script>
 
 <template>
-  <div class="wrapper" :class="{ blurred: isCombatantsModalOpen || isLootModalOpen }">
+  <div
+    class="combat-panel-wrapper"
+    :class="{ blurred: isCombatantsModalOpened || isLootModalOpened }"
+  >
     <div class="top-row">
       <span>Round: {{ combatStore.currentRound }}</span>
-      <UiButton @click="handleEndCombat" :size="'xs'"> End Combat </UiButton>
+      <UiButton @click="handleEndCombat" size="xs"> End Combat </UiButton>
     </div>
     <div class="combatants-list">
       <CombatantRow
@@ -42,42 +52,44 @@ function handleEndCombat() {
         :combatant="combatant"
         class="row"
       >
-        <!--      deleteButtonSlot={-->
-        <!--      <DeleteCombatantButton-->
-        <!--        combatantId={combatant.id}-->
-        <!--        className={styles.deleteCombatantButton}-->
-        <!--      />-->
-        <!--      }-->
-        <!--      hpChangerSlot={<HitPointsChanger combatant={combatant} />}-->
-        <!--      conditionsGridSlot={-->
-        <!--      <CombatantConditionsGrid-->
-        <!--        className={styles.conditions}-->
-        <!--        combatantId={combatant.id}-->
-        <!--        activeConditionIds={combatant.conditions.map((condition) => condition.id)}-->
-        <!--      />-->
+        <template #deleteButtonSlot>
+          <UiButton class="delete-combatant-button" @click="handleDeleteCombatant(combatant.id)">
+            ✖
+          </UiButton>
+        </template>
+        <template #hpChangerSlot>
+          <HitPointsChanger :combatant="combatant" />
+        </template>
+        <template #conditionsGridSlot>
+          <CombatantConditionsGrid
+            class="conditions"
+            :combatantId="combatant.id"
+            :activeConditionIds="combatant.conditions.map((condition) => condition.id)"
+          />
+        </template>
       </CombatantRow>
     </div>
     <div class="bottom-buttons">
       <UiButton @click="handleOpenCombatantsModal" :size="'m'"> Add combatant </UiButton>
-      <UiButton @click="handleSelectNextCombatant" :size="'m'" disabled="{isCombatImpossibleToRun}">
+      <UiButton @click="handleSelectNextCombatant" :size="'m'" :disabled="isCombatImpossibleToRun">
         Next turn
       </UiButton>
     </div>
   </div>
-  <!--  <AddCombatantModal-->
-  <!--    isOpen={isCombatantsModalOpen}-->
-  <!--    onClose={() => setIsCombatantsModalOpen(false)}-->
-  <!--  ></AddCombatantModal>-->
-  <!--  <LootModal-->
-  <!--    isOpen={isLootModalOpen}-->
-  <!--    onClose={() => setIsLootModalOpen(false)}-->
-  <!--  loot={generatedLoot}-->
-  <!--  />-->
+  <AddCombatantModal
+    :isOpen="isCombatantsModalOpened"
+    @close="isCombatantsModalOpened = false"
+  ></AddCombatantModal>
+  <LootModal
+    :isOpened="isLootModalOpened"
+    :loot="generatedLoot"
+    @close="isLootModalOpened = false"
+  />
 </template>
 <style lang="scss" scoped>
 @use "@styles/variables" as *;
 
-.wrapper {
+.combat-panel-wrapper {
   min-height: calc(100vh - 96px);
   max-height: calc(100vh - 96px);
   display: inline-flex;
@@ -133,6 +145,24 @@ function handleEndCombat() {
   right: -15px;
   opacity: 0;
   transition: opacity 0.4s;
+  border-radius: 20px;
+  width: 30px;
+  height: 30px;
+  color: $color-main-text-dark;
+  font-size: $size-button-xs;
+  border: 1px solid $color-border-warning;
+  background: $color-border-warning;
+  min-width: 30px;
+  max-width: 30px;
+  min-height: 30px;
+  max-height: 30px;
+  line-height: 30px;
+  padding: 0;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-border-warning;
+  }
 }
 
 .blurred {

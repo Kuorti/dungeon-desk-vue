@@ -3,7 +3,7 @@ import CombatPanel from "@src/widgets/combat-panel/ui/CombatPanel.vue";
 </script>
 
 <template>
-  <main class="wrapper">
+  <main class="main-page-wrapper">
     <CombatPanel></CombatPanel>
   </main>
 </template>
@@ -11,7 +11,7 @@ import CombatPanel from "@src/widgets/combat-panel/ui/CombatPanel.vue";
 <style lang="scss" scoped>
 @use "@styles/variables" as *;
 
-.wrapper {
+.main-page-wrapper {
   display: flex;
   flex-direction: column;
   gap: $spacing-l;

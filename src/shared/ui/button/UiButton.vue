@@ -11,15 +11,13 @@ const sizeClassMap: Record<Size, string> = {
   m: "button--m",
   l: "button--l",
 };
-
 const { size = "m" } = defineProps<Props>();
-const emit = defineEmits<{
-  click: [];
-}>();
 </script>
+
 <template>
-  <button @click="emit('click')" class="button" :class="sizeClassMap[size]"><slot /></button>
+  <button class="button" :class="sizeClassMap[size]"><slot /></button>
 </template>
+
 <style lang="scss" scoped>
 @use "@styles/variables" as *;
 @use "sass:color";

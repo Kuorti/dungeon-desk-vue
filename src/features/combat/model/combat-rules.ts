@@ -1,6 +1,6 @@
 import type { Combatant } from "@src/entities/combatant/model/combatant.ts";
 import { ConditionId } from "@src/shared/types/condition-ids.ts";
-import { conditions } from "@src/shared/constants/conditions.ts";
+import { CONDITIONS } from "@src/shared/constants/conditions.ts";
 import type { Condition } from "@src/shared/types/condition.ts";
 
 export function calculateHealthChange(combatant: Combatant, delta: number) {
@@ -52,7 +52,7 @@ export function applyUnconsciousCondition(combatant: Combatant): Combatant {
   const hasUnconscious = combatant.conditions.some((c) => c.id === ConditionId.Unconscious);
   if (hasUnconscious) return combatant;
 
-  const unconsciousCondition = conditions.find((c) => c.id === ConditionId.Unconscious);
+  const unconsciousCondition = CONDITIONS.find((c) => c.id === ConditionId.Unconscious);
 
   return {
     ...combatant,
@@ -69,7 +69,7 @@ export function toggleCondition(currentConditions: Condition[], conditionId: str
     return currentConditions.filter((condition) => condition.id !== conditionId);
   }
 
-  const conditionToAppend = conditions.find((c) => c.id === conditionId);
+  const conditionToAppend = CONDITIONS.find((c) => c.id === conditionId);
 
   return conditionToAppend ? [...currentConditions, conditionToAppend] : currentConditions;
 }

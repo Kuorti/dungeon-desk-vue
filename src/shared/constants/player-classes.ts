@@ -1,4 +1,4 @@
-import { PlayerClass } from "@src/shared/types/player-class.ts";
+import type { PlayerClass } from "@src/shared/types";
 
 interface ClassOption {
   value: PlayerClass;

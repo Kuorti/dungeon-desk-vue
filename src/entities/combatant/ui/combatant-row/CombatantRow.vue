@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Combatant } from "@src/entities/combatant/model/combatant.ts";
+import { CombatantLogo } from "@src/entities/combatant";
 
 const props = defineProps<{
   combatant: Combatant;
@@ -8,9 +9,9 @@ const props = defineProps<{
 </script>
 
 <template>
-  <div class="wrapper" :class="{ 'is-active': props.isActive }">
+  <div class="combatant-row-wrapper" :class="{ 'is-active': props.isActive }">
     <div class="left">
-      <!--      <CombatantLogo combatant={combatant}></CombatantLogo>-->
+      <CombatantLogo :combatant="props.combatant"></CombatantLogo>
       <span class="name">{{ props.combatant.name }}</span>
     </div>
 
@@ -29,7 +30,7 @@ const props = defineProps<{
 <style scoped lang="scss">
 @use "@styles/variables" as *;
 
-.wrapper {
+.combatant-row-wrapper {
   display: flex;
   align-items: center;
   gap: $spacing-m;
@@ -49,13 +50,6 @@ const props = defineProps<{
     flex-grow: 1;
     gap: $spacing-m;
     height: 100%;
-  }
-
-  .left {
-    .logo {
-      display: inline-block;
-      border: 1px solid $color-accent-warning;
-    }
   }
 
   .right {
