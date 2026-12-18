@@ -1,6 +1,6 @@
 import type { Condition } from "@src/shared/types/condition.ts";
 
-export const conditions: Condition[] = [
+export const CONDITIONS: Condition[] = [
   {
     id: "1",
     name: "Blinded",

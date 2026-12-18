@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import UiButton from "@src/shared/ui/button/UiButton.vue";
 import { useSessionStore } from "@src/features/session/store/session-store.ts";
 import { routes } from "@src/shared/routes/routes.ts";
 import { useRouter } from "vue-router";
+import UiButton from "@src/shared/ui/button";
 
 const sessionStore = useSessionStore();
 const router = useRouter();
@@ -14,30 +14,30 @@ const handleStartSession = () => {
 </script>
 
 <template>
-  <main class="wrapper">
+  <main class="welcome-page-wrapper">
     <h2 class="header">Dungeon Desk</h2>
     <p class="description">Run the fight. Track the chaos. Roll the dice. Stay in control.</p>
-    <UiButton :size="'l'" @click="handleStartSession" class="{styles.button}"> Begin </UiButton>
+    <UiButton size="l" @click="handleStartSession" class="button"> Begin </UiButton>
   </main>
 </template>
 
 <style scoped lang="scss">
 @use "@styles/variables" as *;
 
-.wrapper {
+.welcome-page-wrapper {
   display: flex;
   flex-direction: column;
   gap: $spacing-l;
   padding: $spacing-xl;
-}
 
-.header,
-.description {
-  text-align: center;
-}
+  .header,
+  .description {
+    text-align: center;
+  }
 
-.button {
-  align-self: center;
-  margin-top: $spacing-xl;
+  .button {
+    align-self: center;
+    margin-top: $spacing-xl;
+  }
 }
 </style>

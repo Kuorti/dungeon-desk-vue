@@ -1,11 +1,13 @@
 <script setup lang="ts"></script>
 
 <template>
-  <router-view class="page-container"></router-view>
+  <main class="main-layout">
+    <router-view></router-view>
+  </main>
 </template>
 
 <style scoped lang="scss">
-.page-container {
+.main-layout {
   min-height: 100vh;
   background-image:
     linear-gradient(rgb(10 25 30 / 75%), rgb(10 25 30 / 75%)),
